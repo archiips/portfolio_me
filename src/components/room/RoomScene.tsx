@@ -92,40 +92,9 @@ function CameraIntro({
 }
 
 // While an overlay is open the room is frozen and shown blurred and dimmed.
-// That used to be a CSS filter on the WebGL canvas, which Safari composites
-// badly: the overlay flickered out for single frames while the blur animated.
-// Instead the last frame is copied into a small 2D canvas, blurred there once
-// (Safari ignores ctx.filter, so by hand) and faded in over the room; only
-// opacity animates.
-const FREEZE_SCALE = 1 / 6;
-const FREEZE_BLUR = 1; // box radius at that scale; 3 passes ≈ the old blur(7px)
-const FREEZE_DIM = 0.25; // same as brightness(0.75)
-
-// Three box blurs in each direction approximate a gaussian.
-function blurPixels(img: ImageData, r: number) {
-  const { width: w, height: h, data } = img;
-  const tmp = new Uint8ClampedArray(data.length);
-  const pass = (src: Uint8ClampedArray, dst: Uint8ClampedArray, horizontal: boolean) => {
-    const n = horizontal ? w : h;
-    const lines = horizontal ? h : w;
-    const step = horizontal ? 4 : w * 4;
-    for (let line = 0; line < lines; line++) {
-      const base = horizontal ? line * w * 4 : line * 4;
-      for (let c = 0; c < 3; c++) {
-        let sum = 0;
-        for (let k = -r; k <= r; k++) sum += src[base + Math.min(n - 1, Math.max(0, k)) * step + c];
-        for (let i = 0; i < n; i++) {
-          dst[base + i * step + c] = sum / (2 * r + 1);
-          sum += src[base + Math.min(n - 1, i + r + 1) * step + c] - src[base + Math.max(0, i - r) * step + c];
-        }
-      }
-    }
-  };
-  for (let k = 0; k < 3; k++) {
-    pass(data, tmp, true);
-    pass(tmp, data, false);
-  }
-}
+// A small snapshot softens when scaled up, with no pixel readback or blur
+// loop on the main thread. Keep the WebGL scene paused under the overlay.
+const SNAPSHOT_SCALE = 1 / 12;
 
 function Freeze({ paused, target }: { paused: boolean; target: React.RefObject<HTMLCanvasElement | null> }) {
   const { gl, scene, camera } = useThree();
@@ -136,29 +105,42 @@ function Freeze({ paused, target }: { paused: boolean; target: React.RefObject<H
       out.style.opacity = "0";
       return;
     }
-    // The drawing buffer is only readable right after a render.
+
+    // Capture before the browser clears the WebGL drawing buffer.
+    const source = gl.domElement;
+    const width = Math.max(1, Math.round(source.width * SNAPSHOT_SCALE));
+    const height = Math.max(1, Math.round(source.height * SNAPSHOT_SCALE));
+    const ctx = out.getContext("2d");
+    if (!ctx) return;
+    let cancelled = false;
+
+    const paint = (image: CanvasImageSource) => {
+      out.width = width;
+      out.height = height;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(image, 0, 0, width, height);
+      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      ctx.fillRect(0, 0, width, height);
+      out.style.opacity = "1";
+    };
+
     gl.render(scene, camera);
-    let src: HTMLCanvasElement = gl.domElement;
-    const w = Math.max(1, Math.round(src.width * FREEZE_SCALE));
-    const h = Math.max(1, Math.round(src.height * FREEZE_SCALE));
-    // Halve in steps so the small copy averages every pixel.
-    while (src.width / 2 > w) {
-      const half = document.createElement("canvas");
-      half.width = Math.round(src.width / 2);
-      half.height = Math.round(src.height / 2);
-      half.getContext("2d")!.drawImage(src, 0, 0, half.width, half.height);
-      src = half;
+    if (typeof createImageBitmap === "function") {
+      createImageBitmap(source, { resizeWidth: width, resizeHeight: height, resizeQuality: "high" })
+        .then((bitmap) => {
+          if (!cancelled) paint(bitmap);
+          bitmap.close();
+        })
+        .catch(() => {
+          if (!cancelled) out.style.opacity = "0";
+        });
+    } else {
+      paint(source);
     }
-    out.width = w;
-    out.height = h;
-    const ctx = out.getContext("2d", { willReadFrequently: true })!;
-    ctx.drawImage(src, 0, 0, w, h);
-    const img = ctx.getImageData(0, 0, w, h);
-    blurPixels(img, FREEZE_BLUR);
-    ctx.putImageData(img, 0, 0);
-    ctx.fillStyle = `rgba(0,0,0,${FREEZE_DIM})`;
-    ctx.fillRect(0, 0, w, h);
-    out.style.opacity = "1";
+
+    return () => {
+      cancelled = true;
+    };
   }, [paused, gl, scene, camera, target]);
   return null;
 }

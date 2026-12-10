@@ -51,6 +51,30 @@ export const projects: Project[] = [
     technologies: ["PyTorch", "FastAPI", "Redis", "Docker", "GCP Cloud Run", "GitHub Actions"],
     githubUrl: "https://github.com/archiips/Deep-Learning-Clothing-Recommendation-System",
   },
+  {
+    id: "vitaquest",
+    title: "VitaQuest",
+    description:
+      "Built at UWBHacks ’26, VitaQuest turns daily habits into a pixel-art adventure. A panda companion tracks progress through quests, XP, and streaks. The app reads steps and sleep through HealthKit and uses MobileCLIP embeddings to verify activity photos.",
+    technologies: ["React Native", "Expo", "SwiftUI", "HealthKit", "FastAPI", "MobileCLIP", "Supabase"],
+    githubUrl: "https://github.com/archiips/uwbhacks-26",
+  },
+  {
+    id: "neuroverse",
+    title: "NeuroVerse",
+    description:
+      "A web app for exploring participant demographics across OpenNeuro datasets. Interactive Plotly charts help visitors compare age, sex, and diagnosis without downloading raw neuroscience data.",
+    technologies: ["React", "FastAPI", "Plotly.js"],
+    githubUrl: "https://github.com/archiips/NeuroVerse",
+  },
+  {
+    id: "bedrock-rag",
+    title: "Bedrock RAG System",
+    description:
+      "A document question-answering system built with Amazon Bedrock Knowledge Bases. Terraform provisions S3, Aurora Serverless PostgreSQL with pgvector, and the network and IAM resources needed to ingest documents and retrieve supporting passages.",
+    technologies: ["Amazon Bedrock", "Aurora Serverless", "pgvector", "Terraform", "AWS S3"],
+    githubUrl: "https://github.com/archiips/aws-bedrock-rag-system",
+  },
 ];
 
 export const aboutMe = {

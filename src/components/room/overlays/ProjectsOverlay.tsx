@@ -111,9 +111,9 @@ function Crate({ onPick, hidden }: { onPick: (i: number) => void; hidden: boolea
       <p className="mb-3 text-center text-[#E9DFD0]/80 [font-family:var(--font-sniglet)]">
         my-projects · {projects.length} records, pick one out
       </p>
-      <div className="relative h-[clamp(150px,22vw,230px)]">
+      <div className="relative h-[clamp(170px,46vw,290px)] md:h-[clamp(150px,22vw,230px)]">
         {/* the records, standing in the crate */}
-        <div className="absolute inset-x-[2%] bottom-0 flex items-end justify-center">
+        <div className="absolute inset-x-[2%] bottom-0 grid grid-cols-4 items-end gap-2 md:flex md:justify-center md:gap-0">
           {projects.map((p, i) => (
             <motion.button
               key={p.id}
@@ -121,7 +121,7 @@ function Crate({ onPick, hidden }: { onPick: (i: number) => void; hidden: boolea
               layoutId={`sleeve-${p.id}`}
               onClick={() => onPick(i)}
               aria-label={`Open ${p.title}`}
-              className="relative -mx-[clamp(14px,2.2vw,28px)] aspect-square w-[clamp(88px,17vw,190px)] shrink-0 outline-none"
+              className="relative aspect-square w-full shrink-0 outline-none md:-mx-[clamp(14px,2.2vw,28px)] md:w-[clamp(88px,16vw,165px)]"
               style={{ zIndex: i }}
               initial={{ y: -60, opacity: 0 }}
               animate={{ y: 18, opacity: 1, rotate: (i - (projects.length - 1) / 2) * 1.2, transition: enter(0.12 + i * 0.045, 0.5) }}
@@ -133,7 +133,7 @@ function Crate({ onPick, hidden }: { onPick: (i: number) => void; hidden: boolea
         </div>
         {/* front of the crate, in front of the bottom of the sleeves */}
         <div
-          className="pointer-events-none absolute -inset-x-[3%] -bottom-6 z-20 h-[34%] rounded-md shadow-[0_-6px_20px_rgba(0,0,0,0.35)]"
+          className="pointer-events-none absolute -inset-x-[3%] -bottom-6 z-20 h-[23%] md:h-[34%] rounded-md shadow-[0_-6px_20px_rgba(0,0,0,0.35)]"
           style={{
             background:
               "repeating-linear-gradient(0deg, #8a6446 0 22%, #6e4d34 22% 25%), linear-gradient(#8a6446, #6e4d34)",
