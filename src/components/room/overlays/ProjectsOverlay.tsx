@@ -121,10 +121,10 @@ function Crate({ onPick, hidden }: { onPick: (i: number) => void; hidden: boolea
               layoutId={`sleeve-${p.id}`}
               onClick={() => onPick(i)}
               aria-label={`Open ${p.title}`}
-              className="relative -mx-[clamp(14px,2.2vw,28px)] aspect-square w-[clamp(110px,17vw,190px)] shrink-0 outline-none"
+              className="relative -mx-[clamp(14px,2.2vw,28px)] aspect-square w-[clamp(88px,17vw,190px)] shrink-0 outline-none"
               style={{ zIndex: i }}
               initial={{ y: -60, opacity: 0 }}
-              animate={{ y: 18, opacity: 1, rotate: (i - 3.5) * 1.2, transition: enter(0.12 + i * 0.045, 0.5) }}
+              animate={{ y: 18, opacity: 1, rotate: (i - (projects.length - 1) / 2) * 1.2, transition: enter(0.12 + i * 0.045, 0.5) }}
               whileHover={{ y: -42, rotate: 0, transition: { duration: 0.25, ease: EASE_OUT } }}
             >
               <Sleeve p={p} i={i} />

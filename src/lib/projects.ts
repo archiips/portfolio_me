@@ -7,16 +7,33 @@ export interface Project {
   liveUrl?: string;
 }
 
-// The major projects only (resume + GitHub); class assignments and small
-// experiments are left out on purpose.
+// Featured projects in display order for the room and desktop views.
 export const projects: Project[] = [
   {
-    id: "ai-safety-red-teaming",
-    title: "AI Safety Red-Teaming Tool",
+    id: "fleet-release-console",
+    title: "Fleet Release Console",
     description:
-      "A high-performance C++ policy engine that detects and scores LLM security vulnerabilities across 10 risk categories, 12× faster than Python at an 8.3µs median latency. Azure AI Foundry (Phi-4) generates adversarial prompts and Azure Content Safety scores them, with a live severity dashboard on Azure Container Apps and GitHub Actions CI/CD.",
-    technologies: ["C++", "Python", "Azure AI Foundry", "Azure Content Safety", "FastAPI", "React", "GitHub Actions"],
-    githubUrl: "https://github.com/archiips/AI-safety-red-teaming-tool",
+      "A release validation console that compares baseline and candidate settings, pauses device rollouts when readings miss a 10 ms deadline, and verifies recovery after rollback. It includes a Kafka crash-recovery walkthrough and measured NVIDIA T4 experiments, where a custom CUDA RMSNorm kernel had 29–53% lower median execution time than PyTorch across six standalone cases.",
+    technologies: ["C++", "Python", "CUDA", "React", "FastAPI", "SQLite", "vLLM", "Kafka"],
+    githubUrl: "https://github.com/archiips/fleet-release-console",
+    liveUrl: "https://fleet-release-console.vercel.app/",
+  },
+  {
+    id: "offline-rescue-network",
+    title: "Offline Rescue Network",
+    description:
+      "A prototype for exchanging help requests and replies between an iPhone and a responder’s iPad. A shared C++ engine persists messages across restarts and distinguishes relay custody, device receipt, and human acknowledgment. The demo uses synthetic data and a local network with Apple simulators and a Mac relay.",
+    technologies: ["C++", "Swift", "SwiftUI", "SQLite", "Network.framework", "CryptoKit"],
+    githubUrl: "https://github.com/archiips/offline-rescue-network",
+  },
+  {
+    id: "teamtrack",
+    title: "TeamTrack",
+    description:
+      "A classroom teamwork app where students assign tasks, record contributions, raise blockers, and agree on team expectations. Instructors can track progress across teams, and visitors can try either role in a sample workspace.",
+    technologies: ["Next.js", "React", "TypeScript", "PostgreSQL"],
+    githubUrl: "https://github.com/archiips/teamtrack",
+    liveUrl: "https://teamtrack-kappa.vercel.app/",
   },
   {
     id: "chippy",
@@ -27,46 +44,12 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/archiips/Chippy-Health-records-AI-App",
   },
   {
-    id: "vitaquest",
-    title: "VitaQuest",
-    description:
-      "Built at UWBHacks '26: everyday habits as a pixel-art adventure with a panda companion. Habit islands, XP, streaks and friend nudges, with photo verification of activities through a FastAPI service using MobileCLIP embeddings (Ollama fallback) and HealthKit steps and sleep.",
-    technologies: ["React Native", "Expo", "SwiftUI", "HealthKit", "FastAPI", "MobileCLIP", "Supabase"],
-    githubUrl: "https://github.com/archiips/uwbhacks-26",
-  },
-  {
-    id: "catalog",
-    title: "Catalog",
-    description:
-      "A full-stack social platform for cat owners: pet profiles, paginated feeds, multi-image posts, likes, comments and follows. Routes secured with Google OAuth 2.0 and JWT, plus pet ownership transfers with notifications and a health calendar with vet records.",
-    technologies: ["React", "FastAPI", "PostgreSQL", "SQLAlchemy", "Cloudinary", "Google OAuth", "Docker"],
-    githubUrl: "https://github.com/archiips/Catalog",
-    liveUrl: "https://catalog-seven-khaki.vercel.app",
-  },
-  {
-    id: "bedrock-rag",
-    title: "Bedrock RAG System",
-    description:
-      "A production-ready RAG system for querying enterprise documents with Amazon Bedrock and Claude 3 Sonnet. A pgvector store on Aurora Serverless gives sub-second retrieval, the whole stack (VPCs, IAM, S3) is deployed with Terraform, and inference parameters are tuned for factual answers.",
-    technologies: ["Amazon Bedrock", "Claude 3 Sonnet", "Aurora Serverless", "pgvector", "Terraform", "AWS S3"],
-    githubUrl: "https://github.com/archiips/aws-bedrock-rag-system",
-  },
-  {
     id: "recommendation-engine",
     title: "Clothing Recommendation Engine",
     description:
       "A recommendation system trained on 23K+ real e-commerce reviews, comparing a popularity baseline, PyTorch matrix factorization and neural collaborative filtering. Served by a FastAPI API (9 endpoints, <200ms) with Redis + LRU caching at an 80%+ hit rate, deployed to Cloud Run with GitHub Actions CI/CD.",
     technologies: ["PyTorch", "FastAPI", "Redis", "Docker", "GCP Cloud Run", "GitHub Actions"],
     githubUrl: "https://github.com/archiips/Deep-Learning-Clothing-Recommendation-System",
-  },
-  {
-    id: "neuroverse",
-    title: "NeuroVerse",
-    description:
-      "A full-stack app that makes neuroscience data approachable: demographics from 23 OpenNeuro datasets (2,700+ participants) as interactive 3D charts of age, sex and diagnosis, without downloading the raw data. FastAPI + PostgreSQL backend, React and Plotly.js frontend.",
-    technologies: ["React", "FastAPI", "PostgreSQL", "Plotly.js", "Vercel", "Render"],
-    githubUrl: "https://github.com/archiips/NeuroVerse",
-    liveUrl: "https://neuroverse-dusky.vercel.app",
   },
 ];
 
