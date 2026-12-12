@@ -6,9 +6,10 @@ import type { NextConfig } from "next";
 const isGithubPages = process.env.GITHUB_PAGES === "true";
 const basePath = "/portfolio_me";
 
-const projectOrigins = {
+const projectDestinations = {
   "deadline-aware-perception-replay": "https://deadline-aware-perception-replay.vercel.app",
   "fleet-release-console": "https://fleet-release-console.vercel.app",
+  neuroverse: "https://neuroverse-dusky.vercel.app/neuroverse",
 };
 
 const nextConfig: NextConfig = {
@@ -25,7 +26,7 @@ const nextConfig: NextConfig = {
         // These demos load relative assets, so their entry URLs need a slash.
         skipTrailingSlashRedirect: true,
         async redirects() {
-          const projects = Object.keys(projectOrigins).join("|");
+          const projects = Object.keys(projectDestinations).join("|");
           return [
             {
               // Match only the bare path, including after Next.js adds its optional slash.
@@ -36,9 +37,9 @@ const nextConfig: NextConfig = {
           ];
         },
         async rewrites() {
-          return Object.entries(projectOrigins).map(([project, origin]) => ({
+          return Object.entries(projectDestinations).map(([project, baseUrl]) => ({
             source: `/${project}/:path*`,
-            destination: `${origin}/:path*`,
+            destination: `${baseUrl}/:path*`,
           }));
         },
       }),
