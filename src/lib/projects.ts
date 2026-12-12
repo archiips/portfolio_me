@@ -33,7 +33,7 @@ export const projects: Project[] = [
       "A classroom teamwork app where students assign tasks, record contributions, raise blockers, and agree on team expectations. Instructors can track progress across teams, and visitors can try either role in a sample workspace.",
     technologies: ["Next.js", "React", "TypeScript", "PostgreSQL"],
     githubUrl: "https://github.com/archiips/teamtrack",
-    liveUrl: "https://teamtrack-kappa.vercel.app/",
+    liveUrl: "https://teamtrack.archiips.dev/",
   },
   {
     id: "chippy",
@@ -86,7 +86,7 @@ export const aboutMe = {
   location: "Seattle, WA",
   email: "archit4@uw.edu",
   phone: "(425) 543-2143",
-  website: "https://architjaiswal.vercel.app",
+  website: "https://archiips.dev/",
   education: [
     "University of Washington, Bothell — Dean's List",
     "BS in Computer Science & Software Engineering (GPA: 3.88/4.0)",
