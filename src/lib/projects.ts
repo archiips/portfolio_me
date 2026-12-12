@@ -16,7 +16,7 @@ export const projects: Project[] = [
       "A release validation console that compares baseline and candidate settings, pauses device rollouts when readings miss a 10 ms deadline, and verifies recovery after rollback. It includes a Kafka crash-recovery walkthrough and measured NVIDIA T4 experiments, where a custom CUDA RMSNorm kernel had 29–53% lower median execution time than PyTorch across six standalone cases.",
     technologies: ["C++", "Python", "CUDA", "React", "FastAPI", "SQLite", "vLLM", "Kafka"],
     githubUrl: "https://github.com/archiips/fleet-release-console",
-    liveUrl: "https://fleet-release-console.vercel.app/",
+    liveUrl: "https://archiips.dev/fleet-release-console/",
   },
   {
     id: "offline-rescue-network",
@@ -66,6 +66,7 @@ export const projects: Project[] = [
       "A web app for exploring participant demographics across OpenNeuro datasets. Interactive Plotly charts help visitors compare age, sex, and diagnosis without downloading raw neuroscience data.",
     technologies: ["React", "FastAPI", "Plotly.js"],
     githubUrl: "https://github.com/archiips/NeuroVerse",
+    liveUrl: "https://archiips.dev/neuroverse/",
   },
   {
     id: "bedrock-rag",
