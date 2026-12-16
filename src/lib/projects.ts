@@ -10,6 +10,15 @@ export interface Project {
 // Featured projects in display order for the room and desktop views.
 export const projects: Project[] = [
   {
+    id: "roadlens",
+    title: "RoadLens",
+    description:
+      "An interactive 3D exhibit about what a self-driving car can and cannot see. Ride through a simulated city where a 360-ray sensor model, object tracking and motion forecasts run live in the browser, then decide whether to brake when a truck blocks the view. A C++ NanoDet detector is scored against simulation ground truth, and a realistic three.js renderer runs at 60 fps.",
+    technologies: ["JavaScript", "WebGL2", "three.js", "C++", "Python", "Playwright", "Blender"],
+    githubUrl: "https://github.com/archiips/roadlens",
+    liveUrl: "https://archiips.dev/roadlens/",
+  },
+  {
     id: "fleet-release-console",
     title: "Fleet Release Console",
     description:
