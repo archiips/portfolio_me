@@ -10,6 +10,7 @@ const projectDestinations = {
   "deadline-aware-perception-replay": "https://deadline-aware-perception-replay.vercel.app",
   "fleet-release-console": "https://fleet-release-console.vercel.app",
   neuroverse: "https://neuroverse-dusky.vercel.app/neuroverse",
+  roadlens: "https://archiips.github.io/roadlens",
 };
 
 const nextConfig: NextConfig = {
